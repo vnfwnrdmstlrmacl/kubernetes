@@ -1,0 +1,30 @@
+#kubectl set image deploy nginx-deploy nginx-container=nginx:1.15 --record
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-deploy
+  annotaions:
+    kubernetes.io/change-cause: version 1.15
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 3
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: webui
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: webui
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.15
+        ports:
+        - containerPort: 80

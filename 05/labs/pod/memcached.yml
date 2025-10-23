@@ -1,0 +1,15 @@
+---
+#파일 이름 : memcached.yml
+# 파드 이름 : memcached
+#컨테이너 이미지 이름 : memcahed 123
+
+kind: Pod
+apiVersion: v1
+metadata:
+  name: memcached
+spec: 
+  containers:
+    - name: memcahed-container
+      image: memcached
+      ports:
+        - containerPort: 11211
